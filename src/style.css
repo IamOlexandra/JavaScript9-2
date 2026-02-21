@@ -1,0 +1,169 @@
+:root {
+    --main: #77432e;
+    --main-hover: #3a2016;
+    --background: #e8dfa4;
+    --border-radius: 10px;
+    --button-padding: 5px 10px;
+    --transition: 300ms ease-in-out;
+}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Sour Gummy", sans-serif;
+    font-size: 24px;
+    font-weight: 200;
+    color: var(--main);
+    line-height: 1.2;
+}
+input:focus, button:focus, a:focus {
+    outline: none;
+}
+ul {
+    list-style: none;
+}
+a {
+    text-decoration: none;
+}
+body {
+    background-color: var(--background);
+}
+html {
+    scrollbar-color: var(--main) transparent;
+}
+::selection {
+    background-color: var(--main);
+    color: var(--background);
+}
+.container {
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+.title {
+    font-size: 48px;
+    font-weight: 400;
+    color: var(--main);
+    text-align: center;
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+.form {
+    display: flex;
+    flex-direction: column;
+    max-width: 300px;
+    margin: 0 auto;
+    row-gap: 5;
+    margin-bottom: 20px;
+}
+.input {
+    border: solid 3px var(--main);
+    border-radius: var(--border-radius);
+    padding: 5px;
+    background: transparent;
+    transition: border-color var(--transition), color var(--transition);
+}
+.input:hover, .input:focus {
+    color: var(--main-hover);
+    border-color: var(--main-hover);
+}
+.input:hover::selection, .input:focus::selection {
+    background-color: var(--main-hover);
+}
+.input::placeholder {
+    color: var(--main);
+    opacity: 0.4;
+    background-color: inherit;
+    transition: color var(--transition), background-color var(--transition);
+}
+.input:hover::placeholder, .input:focus::placeholder {
+    color: var(--main-hover);
+}
+.add-button {
+    background-color: var(--main);
+    border: none;
+    border-radius: var(--border-radius);
+    padding: var(--button-padding);
+    color: var(--background);
+    cursor: pointer;
+    transition: background-color var(--transition);
+}
+.add-button:hover, .add-button:focus {
+    background-color: var(--main-hover);
+}
+.contact-list {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+.contact-item {
+    flex: 1;
+    border: solid 3px var(--main);
+    border-radius: var(--border-radius);
+    padding: 10px;
+    min-width: 350px;
+    max-width: 48%;
+    overflow-x: auto;
+    scrollbar-color: var(--main) transparent;
+    scrollbar-width: thin;
+}
+.contact-wrap {
+    display: flex;
+    align-items: center;
+    column-gap: 10px;
+}
+.contact-wrap:first-child {
+    margin-bottom: 5px;
+}
+.contact-number {
+    background-color: var(--main);
+    color: var(--background);
+    min-width: 40px;
+    height: 40px;
+    text-align: center;
+    line-height: 40px;
+    border-radius: 50%;
+}
+.contact-title {
+    font-weight: 400;
+}
+.contact-link {
+    font-weight: 300;
+    transition: color var(--transition);
+}
+.contact-link:hover, .contact-link:focus {
+    color: var(--main-hover);
+}
+.delete-contact, .edit-contact {
+    background-color: var(--main);
+    border: none;
+    border-radius: var(--border-radius);
+    padding: var(--button-padding);
+    color: var(--background);
+    cursor: pointer;
+    transition: background-color var(--transition);    
+}
+.delete-contact:hover, .delete-contact:focus, .edit-contact:hover, .edit-contact:focus {
+    background-color: var(--main-hover);    
+}
+.contact-info {
+    margin-bottom: 8px;
+}
+@media (max-width: 390px) {
+    .contact-item {
+        min-width: 100%;
+    }
+}
+@media (max-width: 260px) {
+    .title {
+        font-size: 36px;
+    }
+}
+@media (max-width: 220px) {
+    .title {
+        font-size: 24px;
+    }
+}
